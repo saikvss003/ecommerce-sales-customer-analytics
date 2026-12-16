@@ -43,7 +43,7 @@ The goal was to find out what really drives revenue, returns and ratings, and wh
 | Table | Rows | Columns | Description |
 |---|---|---|---|
 | `orders` | 1,12,991 | 19 | One row per order: dates, product, category, sub-category, unit price, quantity, shipping fee, sale price, status, return reason, rating, delivery type, location |
-| `customers` | 1,12,991 | 3 | CustomerID, Customer Age, Customer Gender |
+| `customers` | 1,12,999 | 3 | CustomerID, Customer Age, Customer Gender |
 
 **At a glance:** 6,02,806 units sold · 44 products · 5 categories · 26 locations · 3 delivery types · average delivery time 9.41 days
 
