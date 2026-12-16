@@ -47,6 +47,8 @@ The goal was to find out what really drives revenue, returns and ratings, and wh
 
 **At a glance:** 6,02,806 units sold · 44 products · 5 categories · 26 locations · 3 delivery types · average delivery time 9.41 days
 
+**Customers vs orders:** 1,12,999 customers and 1,12,991 orders. 9 customers never placed an order, and 1 order has a CustomerID that is not in the customers table.
+
 **Pricing rule in the data:** `Sale Price = (Unit Price × Order Quantity) + Shipping Fee`
 
 ---
@@ -69,7 +71,6 @@ The goal was to find out what really drives revenue, returns and ratings, and wh
 ├── Powerbi_final.pbix    # Power BI report: data model, DAX measures, dashboard
 ├── PPT_Final.pptx        # Storytelling presentation of findings
 ├── Word_final.docx       # Full written answers to all objective and subjective questions
-├── images/               # Dashboard and schema screenshots used in this README
 └── README.md
 ```
 
@@ -77,13 +78,42 @@ The goal was to find out what really drives revenue, returns and ratings, and wh
 
 ## Data model
 
-### MySQL (EER diagram)
+### MySQL
 
 - **customers**: `CustomerID` (PK), `Customer Age`, `Customer Gender`
 - **orders**: `OrderID` (PK), `CustomerID` (FK → customers.CustomerID), plus 17 order attributes
 - **Relationship:** one-to-many, non-identifying (`fk_orders_customers`)
 
-![MySQL EER diagram](images/mysql_schema.png)
+```mermaid
+erDiagram
+    customers ||--o{ orders : "CustomerID"
+    customers {
+        INT CustomerID PK
+        INT Customer_Age
+        TEXT Customer_Gender
+    }
+    orders {
+        INT OrderID PK
+        INT CustomerID FK
+        TEXT OrderDate
+        TEXT Delivery_Date
+        TEXT Location
+        TEXT Zone
+        TEXT Delivery_Type
+        TEXT Product_Category
+        TEXT SubCategory
+        TEXT Product
+        INT Unit_Price
+        INT Shipping_Fee
+        INT Order_Quantity
+        INT Sale_Price
+        TEXT Status
+        TEXT Reason
+        INT Rating
+        INT Customer_Age
+        INT Date_Difference
+    }
+```
 
 ### Power BI (star schema)
 
@@ -118,8 +148,6 @@ erDiagram
         int Month
     }
 ```
-
-![Power BI data model](images/pbi_model.png)
 
 ---
 
@@ -192,10 +220,6 @@ The report has three dashboard tabs, each with its own slicers:
 | **Individual Product** | Stakeholders | One product's category, rating, units and revenue, colour-coded red to green |
 
 **Slicers:** Year, Product Category, Customer Age, Gender, Delivery Type
-
-![Main tab](images/dashboard_main.png)
-![Product tab](images/dashboard_product.png)
-![Individual Product tab](images/dashboard_individual_product.png)
 
 ---
 
